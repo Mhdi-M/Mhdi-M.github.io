@@ -270,7 +270,7 @@ about = f'''
   </ul>
   <figure class="reveal" data-d="100" style="margin:0;align-self:center">
    <img src="{{P}}assets/img/courses-path.svg" alt="Animated diagram of the coursework path: control theory, modelling and simulation, embedded systems, robotics and estimation, vision and machine learning" loading="lazy" style="width:100%;border-radius:20px;display:block">
-   <figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:10px">What the degree is built from.</figcaption>
+   <figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:10px">Five strands of coursework and the tools each one uses.</figcaption>
   </figure>
  </div>
  <div class="head reveal" style="margin-top:80px"><div><p class="sub">Always learning</p><h2>Certificates and training</h2></div></div>

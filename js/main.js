@@ -41,14 +41,14 @@ if (lb) {
 /* colour theme */
 const themeBtn = document.querySelector('.theme');
 const rootEl = document.documentElement;
-function applyTheme(t){
+function applyTheme(t, persist){
   rootEl.dataset.theme = t;
-  try { localStorage.setItem('theme', t); } catch (e) {}
+  if (persist) { try { localStorage.setItem('theme', t); } catch (e) {} }
   if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
 }
 if (themeBtn) {
-  applyTheme(rootEl.dataset.theme === 'dark' ? 'dark' : 'light');
-  themeBtn.addEventListener('click', () => applyTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark'));
+  applyTheme(rootEl.dataset.theme === 'dark' ? 'dark' : 'light', false);
+  themeBtn.addEventListener('click', () => applyTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark', true));
 }
 
 /* project filters */
