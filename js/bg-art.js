@@ -3,7 +3,10 @@
    smoothed estimate), control-loop rings, a BLE node constellation, and
    closed-loop response curves. Motion is continuous; scrolling shifts and
    re-scales the composition; every page has its own mix, blended in over a
-   moment on arrival so the background changes as you move through the site. */
+   moment on arrival so the background changes as you move through the site.
+   The steady dark bands (hero at the top, dark sections, the contact footer) are
+   painted by this same canvas in the dark palette on the same geometry, so the
+   art carries on behind them as a deeper layer. */
 (function () {
   'use strict';
   var cv = document.getElementById('bg-art');
@@ -37,12 +40,13 @@
     return x - Math.floor(x);
   }
 
-  /* ---- palette, kept in step with the light / dark theme ---- */
-  var pal = null;
+  /* ---- palettes, kept in step with the light / dark theme ---- */
+  var pal = null, bandPal = null;
   function readPalette() {
     var cs = getComputedStyle(root);
     function v(n) { return cs.getPropertyValue(n).trim(); }
     var dark = root.getAttribute('data-theme') === 'dark';
+    var night = v('--night') || '#130a10';
     pal = {
       dark: dark,
       bg: v('--porcelain') || (dark ? '#0e090d' : '#f7f2f4'),
@@ -50,6 +54,15 @@
       c2: hex2rgb(dark ? '#8ec5ff' : '#4a7fbf'),   // signal blue
       c3: hex2rgb(dark ? '#b0305a' : '#ff86a3'),   // garnet 2 / rose
       a: dark ? 1.15 : 1.45                        // visibility of the art over the veil
+    };
+    /* dark bands always sit on the night ground with the dark palette */
+    bandPal = {
+      dark: true,
+      bg: night,
+      c1: hex2rgb('#ff86a3'),
+      c2: hex2rgb('#8ec5ff'),
+      c3: hex2rgb('#b0305a'),
+      a: dark ? pal.a : 1.05
     };
   }
   function hex2rgb(h) {
@@ -94,13 +107,13 @@
     return m;
   }
 
-  /* ---- motifs ---- */
-  function bloom(t, s) {
+  /* ---- motifs (each takes the palette it draws with) ---- */
+  function bloom(t, s, w, p) {
     var big = Math.max(W, H);
     var defs = [
-      { x: 0.16, y: 0.20, r: 0.62, c: pal.c1, a: 0.11 },
-      { x: 0.86, y: 0.74, r: 0.66, c: pal.c2, a: 0.09 },
-      { x: 0.52, y: 0.46, r: 0.55, c: pal.c3, a: 0.10 }
+      { x: 0.16, y: 0.20, r: 0.62, c: p.c1, a: 0.11 },
+      { x: 0.86, y: 0.74, r: 0.66, c: p.c2, a: 0.09 },
+      { x: 0.52, y: 0.46, r: 0.55, c: p.c3, a: 0.10 }
     ];
     for (var i = 0; i < defs.length; i++) {
       var d = defs[i];
@@ -108,15 +121,16 @@
       var y = (d.y + Math.cos(t * 0.045 + i * 1.4) * 0.10 - (s - 0.5) * 0.30) * H;
       var r = d.r * big * (0.92 + 0.08 * Math.sin(t * 0.09 + i));
       var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, rgba(d.c, d.a * pal.a));
+      g.addColorStop(0, rgba(d.c, d.a * p.a));
       g.addColorStop(1, rgba(d.c, 0));
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
   }
 
-  function curves(t, s, w) {
+  function curves(t, s, w, p) {
     ctx.lineWidth = 1.4;
+    ctx.setLineDash([]);
     var rows = 3;
     for (var i = 0; i < rows; i++) {
       var base = H * (0.28 + i * 0.20) - (s - 0.5) * H * (0.40 + i * 0.14);
@@ -129,12 +143,12 @@
           + Math.sin(x * freq * 2.7 + t * 0.22 + i) * amp * 0.28;
         if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = rgba(i % 2 ? pal.c2 : pal.c3, (0.20 + 0.05 * i) * w * pal.a);
+      ctx.strokeStyle = rgba(i % 2 ? p.c2 : p.c3, (0.20 + 0.05 * i) * w * p.a);
       ctx.stroke();
     }
   }
 
-  function rings(t, s, w) {
+  function rings(t, s, w, p) {
     var cx = W * (0.74 + Math.sin(t * 0.04) * 0.05);
     var cy = H * (0.44 - (s - 0.5) * 0.55) + Math.cos(t * 0.05) * H * 0.04;
     var unit = Math.min(W, H);
@@ -146,14 +160,14 @@
       ctx.arc(cx, cy, r, a0, a0 + span);
       ctx.lineWidth = 1.6 + i * 0.3;
       ctx.setLineDash(i === 1 ? [3, 12] : i === 3 ? [16, 14] : []);
-      ctx.strokeStyle = rgba(i % 2 ? pal.c1 : pal.c2, 0.26 * w * pal.a);
+      ctx.strokeStyle = rgba(i % 2 ? p.c1 : p.c2, 0.26 * w * p.a);
       ctx.stroke();
     }
     ctx.setLineDash([]);
   }
 
   var NODES = 26;
-  function nodes(t, s, w) {
+  function nodes(t, s, w, p) {
     var pts = [];
     var drift = -(s - 0.5) * H * 0.45;
     for (var i = 0; i < NODES; i++) {
@@ -165,6 +179,7 @@
       });
     }
     ctx.lineWidth = 1;
+    ctx.setLineDash([]);
     for (var a = 0; a < NODES; a++) {
       for (var b = a + 1; b < NODES; b++) {
         var dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y;
@@ -172,24 +187,25 @@
         if (d2 < 210 * 210) {
           var k = 1 - Math.sqrt(d2) / 210;
           ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y);
-          ctx.strokeStyle = rgba(pal.c2, 0.16 * k * w * pal.a);
+          ctx.strokeStyle = rgba(p.c2, 0.16 * k * w * p.a);
           ctx.stroke();
         }
       }
     }
     for (var j = 0; j < NODES; j++) {
       ctx.beginPath(); ctx.arc(pts[j].x, pts[j].y, pts[j].r, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.c1, 0.42 * w * pal.a);
+      ctx.fillStyle = rgba(p.c1, 0.42 * w * p.a);
       ctx.fill();
     }
   }
 
-  function trail(t, s, w) {
+  function trail(t, s, w, p) {
     var mid = H * 0.62 - (s - 0.5) * H * 0.75;
     var amp = H * 0.155;
     var span = W * 0.95;
     var x0 = -W * 0.05 + ((t * 12) % (span * 1.6)) - span * 0.3;
     ctx.lineWidth = 2;
+    ctx.setLineDash([]);
     ctx.beginPath();
     var first = true;
     for (var i = 0; i <= 48; i++) {
@@ -197,7 +213,7 @@
       var y = mid + Math.sin(f * 3.2 + t * 0.30) * amp + Math.sin(f * 7.1 - t * 0.17) * amp * 0.22;
       if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = rgba(pal.c1, 0.34 * w * pal.a);
+    ctx.strokeStyle = rgba(p.c1, 0.34 * w * p.a);
     ctx.stroke();
     /* noisy measurements around the estimate */
     for (var k = 0; k <= 44; k++) {
@@ -205,8 +221,39 @@
       var py0 = mid + Math.sin(g * 3.2 + t * 0.30) * amp + Math.sin(g * 7.1 - t * 0.17) * amp * 0.22;
       var jit = Math.sin(k * 12.9898 + Math.floor(t * 2.2) * 3.7) * 0.5 + Math.sin(k * 4.1 + t) * 0.5;
       ctx.beginPath(); ctx.arc(px, py0 + jit * amp * 0.34, 2.1, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(pal.c2, 0.30 * w * pal.a);
+      ctx.fillStyle = rgba(p.c2, 0.30 * w * p.a);
       ctx.fill();
+    }
+  }
+
+  function paint(t, s, m, p) {
+    bloom(t, s, 1, p);
+    if (m.curves > 0.02) curves(t, s, m.curves, p);
+    if (m.rings > 0.02) rings(t, s, m.rings, p);
+    if (m.nodes > 0.02) nodes(t, s, m.nodes, p);
+    if (m.trail > 0.02) trail(t, s, m.trail, p);
+  }
+
+  /* ---- steady dark bands: hero at the top, dark sections, the contact footer ----
+     With html.has-art their CSS background is left to this canvas: same motifs on
+     the same geometry, in the dark palette, so the art runs on underneath them. */
+  var bands = [];
+  function findBands() {
+    bands = Array.prototype.slice.call(document.querySelectorAll('.hero, .sec.dark, .foot'));
+  }
+  function paintBands(t, s, m) {
+    if (!bandPal) return;
+    for (var i = 0; i < bands.length; i++) {
+      var r = bands[i].getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= H || r.width <= 0) continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(r.left, r.top, r.width, r.height);
+      ctx.clip();
+      ctx.fillStyle = bandPal.bg;
+      ctx.fillRect(r.left, r.top, r.width, r.height);
+      paint(t, s, m, bandPal);
+      ctx.restore();
     }
   }
 
@@ -217,11 +264,8 @@
     var m = mixNow();
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, W, H);
-    bloom(t, s);
-    if (m.curves > 0.02) curves(t, s, m.curves);
-    if (m.rings > 0.02) rings(t, s, m.rings);
-    if (m.nodes > 0.02) nodes(t, s, m.nodes);
-    if (m.trail > 0.02) trail(t, s, m.trail);
+    paint(t, s, m, pal);
+    if (bands.length) paintBands(t, s, m);
   }
 
   var last = 0, rafId = 0, running = false;
@@ -261,8 +305,10 @@
   }
 
   readPalette();
+  findBands();
   resize();
   readScroll();
   sNow = sTarget;
+  root.classList.add('has-art');     // CSS hands the dark bands over to the canvas
   start();
 })();
