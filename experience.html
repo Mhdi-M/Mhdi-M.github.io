@@ -9,13 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238e2443'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top"><div class="w">
  <a class="logo" href="index.html"><i>MM</i>Mehdi Moosaviun</a>
- <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html" aria-current=page>Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+ <div class="tools">
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html" aria-current=page>Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch to dark theme" title="Switch colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.2A8.6 8.6 0 1 1 10.8 3.2a6.8 6.8 0 0 0 10 10Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg></button>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
 </div></header>
 <main>
 
@@ -37,7 +41,7 @@
   <p class="sub" style="margin-top:36px">Outside the university</p>
   <ul class="rows"><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Robotics teacher</h3><div class="org" style="color:var(--mute)">Novin Zehn Robotic Academy, Tehran, summer 2024</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Mathematics and physics teacher</h3><div class="org" style="color:var(--mute)">Khourshid Institute, Khuzestan, 2020 to 2022</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Volunteer tutor</h3><div class="org" style="color:var(--mute)">Maths and physics for underprivileged students, Behbahan, 2020 to 2023</div></div></li></ul></div>
 </div></section>
-<style>.ct{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--h);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.ct th{text-align:left;color:var(--mute);font-weight:600;padding:14px 16px;background:#f3eaee}.ct td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}.ct td:first-child{font-weight:700}@media(max-width:600px){.ct{font-size:14px}.ct th,.ct td{padding:12px 10px}}</style>
+<style>.ct{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--h);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.ct th{text-align:left;color:var(--mute);font-weight:600;padding:14px 16px;background:var(--th-bg)}.ct td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}.ct td:first-child{font-weight:700}@media(max-width:600px){.ct{font-size:14px}.ct th,.ct td{padding:12px 10px}}</style>
 
 </main>
 <footer class="foot" id="contact"><div class="w">

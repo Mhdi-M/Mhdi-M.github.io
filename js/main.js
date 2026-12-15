@@ -38,6 +38,19 @@ if (lb) {
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) lb.close(); });
 }
 
+/* colour theme */
+const themeBtn = document.querySelector('.theme');
+const rootEl = document.documentElement;
+function applyTheme(t){
+  rootEl.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) {}
+  if (themeBtn) themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+}
+if (themeBtn) {
+  applyTheme(rootEl.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => applyTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark'));
+}
+
 /* project filters */
 const fb = document.querySelector('.filters');
 if (fb) fb.addEventListener('click', e => {

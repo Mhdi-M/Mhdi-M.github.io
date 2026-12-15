@@ -7,9 +7,19 @@
   --porcelain:#f7f2f4; --paper:#ffffff; --line:#e9e0e4;
   --ink:#1a1217; --mute:#6c5f66; --mute-d:#c9b8c1;
   --garnet:#8e2443; --garnet2:#b0305a; --rose:#ff86a3; --blue:#8ec5ff;
+  --card-bg:#ffffff; --media-bg:#eadde2; --gal-bg:#e9dde2; --doc-bg:#f5eef1; --th-bg:#f3eaee;
+  --tag-bg:#f1e6ea; --tag-ink:#6d3a4c; --ring:#dcc7cf;
   --h:"Schibsted Grotesk",system-ui,sans-serif; --b:"Figtree",system-ui,sans-serif;
   --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --porcelain:#0e090d; --paper:#16101a; --line:#2c1d29;
+  --ink:#f3e8ee; --mute:#b3a1ad;
+  --garnet2:#ff9db4;
+  --card-bg:#1d1421; --media-bg:#241726; --gal-bg:#241726; --doc-bg:#221622; --th-bg:#221622;
+  --tag-bg:rgba(255,255,255,.08); --tag-ink:#f1d3dc; --ring:#3a2536;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -32,7 +42,7 @@ p{margin:0 0 1em}
 .dark .sub{color:var(--rose)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .head .lead{margin:14px 0 0}
-.tag{display:inline-block;font:600 13px/1 var(--h);padding:7px 10px;border-radius:999px;background:#f1e6ea;color:#6d3a4c;margin:0 6px 6px 0}
+.tag{display:inline-block;font:600 13px/1 var(--h);padding:7px 10px;border-radius:999px;background:var(--tag-bg);color:var(--tag-ink);margin:0 6px 6px 0}
 .dark .tag{background:rgba(255,255,255,.08);color:#f1d3dc}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px/1 var(--h);text-decoration:none;border:1.5px solid currentColor;color:var(--ink);transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
 .btn:hover{transform:translateY(-2px)}
@@ -98,9 +108,9 @@ body.leaving main{opacity:0;transform:translateY(-10px);transition:opacity .25s,
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid,.grid.two{grid-template-columns:1fr}}
-.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-a.card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #dcc7cf,0 30px 50px -30px rgba(80,20,40,.45)}
-.card .media{aspect-ratio:16/10;overflow:hidden;background:#eadde2}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card-bg);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+a.card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--ring),0 30px 50px -30px rgba(80,20,40,.45)}
+.card .media{aspect-ratio:16/10;overflow:hidden;background:var(--media-bg)}
 .card .media img,.card .media video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 a.card:hover .media img{transform:scale(1.05)}
 .card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -125,7 +135,7 @@ a.card:hover .more svg{transform:translateX(4px)}
 
 /* gallery + lightbox */
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
-.gal button{border:0;padding:0;background:#e9dde2;border-radius:14px;overflow:hidden;cursor:zoom-in;grid-column:span 4;aspect-ratio:4/3}
+.gal button{border:0;padding:0;background:var(--gal-bg);border-radius:14px;overflow:hidden;cursor:zoom-in;grid-column:span 4;aspect-ratio:4/3}
 .gal button.wide{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
 .gal button.tall{grid-row:span 2;aspect-ratio:auto}
 .gal button.full{grid-column:span 12;aspect-ratio:21/9}
@@ -153,6 +163,21 @@ dialog.lb[open]{animation:rise .35s var(--ease)}
 .foot small{display:block;margin-top:40px;color:#9d8792;font-size:14px}
 @media(max-width:760px){.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* header tools + colour theme button */
+.tools{display:flex;align-items:center;gap:6px}
+.theme{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;padding:0;transition:background .2s,border-color .2s,transform .2s}
+.theme:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);transform:translateY(-1px)}
+.theme svg{width:19px;height:19px}
+.theme .i-sun{display:none}
+:root[data-theme=dark] .theme .i-sun{display:block}
+:root[data-theme=dark] .theme .i-moon{display:none}
+
+/* dark theme refinements */
+:root[data-theme=dark] .btn.solid:hover{background:#b0305a;border-color:#b0305a}
+:root[data-theme=dark] a.card:hover{box-shadow:0 0 0 1px var(--ring),0 30px 50px -30px rgba(0,0,0,.75)}
+:root[data-theme=dark] .card{box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+:root[data-theme=dark] dialog.lb p{color:#f1e2e8}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}

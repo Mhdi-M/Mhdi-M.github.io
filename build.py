@@ -43,13 +43,17 @@ def page(fname, title, desc, body, active=None, search=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}css/style.css">
+<script>try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238e2443'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top"><div class="w">
  <a class="logo" href="{p}index.html"><i>MM</i>Mehdi Moosaviun</a>
- <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
- <nav class="nav" aria-label="Main">{nav}<a class="cta" href="#contact">Contact</a></nav>
+ <div class="tools">
+  <nav class="nav" aria-label="Main">{nav}<a class="cta" href="#contact">Contact</a></nav>
+  <button class="theme" type="button" aria-label="Switch to dark theme" title="Switch colour theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13.2A8.6 8.6 0 1 1 10.8 3.2a6.8 6.8 0 0 0 10 10Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg></button>
+  <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
 </div></header>
 <main>
 {body.replace("{P}", p)}
@@ -130,7 +134,7 @@ TEACH = f'''<section class="sec"><div class="w split" style="align-items:start;g
   <p class="sub" style="margin-top:36px">Outside the university</p>
   <ul class="rows">{''.join(f'<li style="grid-template-columns:1fr;padding:18px 0"><div><h3>{E(a)}</h3><div class="org" style="color:var(--mute)">{E(b)}</div></div></li>' for a,b in [('Robotics teacher','Novin Zehn Robotic Academy, Tehran, summer 2024'),('Mathematics and physics teacher','Khourshid Institute, Khuzestan, 2020 to 2022'),('Volunteer tutor','Maths and physics for underprivileged students, Behbahan, 2020 to 2023')])}</ul></div>
 </div></section>
-<style>.ct{{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--h);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}}.ct th{{text-align:left;color:var(--mute);font-weight:600;padding:14px 16px;background:#f3eaee}}.ct td{{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}}.ct td:first-child{{font-weight:700}}@media(max-width:600px){{.ct{{font-size:14px}}.ct th,.ct td{{padding:12px 10px}}}}</style>'''
+<style>.ct{{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--h);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}}.ct th{{text-align:left;color:var(--mute);font-weight:600;padding:14px 16px;background:var(--th-bg)}}.ct td{{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}}.ct td:first-child{{font-weight:700}}@media(max-width:600px){{.ct{{font-size:14px}}.ct th,.ct td{{padding:12px 10px}}}}</style>'''
 events = [
  ('Sep 2026','Roobyan and FIRA robotic competition','Shiraz · Referee and technical committee','Refereeing runs and supporting teams at the 2026 Roobyan and FIRA competition, organised by the Iran FIRA Regional Chapter.',[('roobyan-1.jpg','Robots and certificates at the Roobyan competition, Shiraz','wide'),('roobyan-2.jpg','Team robots lined up for judging','tall')]),
  ('Apr 2025','FIRA RoboWorld Cup 2025','Tehran · Technical committee and referee','Member of the technical committee for the Mission Impossible League (and the Smart Home League): helping teams assemble their robots, giving technical support, and refereeing the races.',[('fira-2025-group.jpg','The FIRA RoboWorld Cup 2025 technical committee','wide'),('fira-mission-impossible.jpg','Mission Impossible League at FIRA RoboWorld Cup',''),('fira-2025-hall.jpg','FIRA 2025 team in the main hall',''),('fira-judging.jpg','Reviewing a team’s work',''),('fira-referee.jpg','Refereeing at FIRA 2025',''),('fira-team.jpg','With the league’s committee','')]),
@@ -271,7 +275,7 @@ about = f'''
  </div>
  <div class="head reveal" style="margin-top:80px"><div><p class="sub">Always learning</p><h2>Certificates and training</h2></div></div>
  <div class="grid certs">{''.join(certcard(i, x) for i, x in enumerate(certs))}</div>
-<style>.certs .card.cert{{border:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%;cursor:zoom-in}}.certs .card.cert .media{{background:#f5eef1;display:grid;place-items:center}}.certs .card.cert .media img{{padding:10px;object-fit:contain}}.certs .card.cert:hover{{transform:translateY(-6px);box-shadow:0 0 0 1px #dcc7cf,0 30px 50px -30px rgba(80,20,40,.45)}}</style>
+<style>.certs .card.cert{{border:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%;cursor:zoom-in}}.certs .card.cert .media{{background:var(--doc-bg);display:grid;place-items:center}}.certs .card.cert .media img{{padding:10px;object-fit:contain}}.certs .card.cert:hover{{transform:translateY(-6px);box-shadow:0 0 0 1px var(--ring),0 30px 50px -30px rgba(80,20,40,.45)}}</style>
  <p style="color:var(--mute);font-size:15px;margin-top:16px">Click any certificate to enlarge it.</p>
 </div></section>
 
