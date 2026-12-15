@@ -31,6 +31,7 @@ NAV = [('index.html','Home'),('about.html','About'),('research.html','Research')
 
 def page(fname, title, desc, body, active=None, search=''):
     p = '../' if '/' in fname else ''
+    slug = fname[:-5].replace('/', '-')
     nav = ''.join(f'<a href="{p}{h}"{" aria-current=page" if h==active else ""}>{t}</a>' for h,t in NAV)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +47,8 @@ def page(fname, title, desc, body, active=None, search=''):
 <script>try{{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238e2443'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
 </head>
-<body>
+<body data-page="{slug}">
+<canvas id="bg-art" aria-hidden="true"></canvas>
 <header class="top"><div class="w">
  <a class="logo" href="{p}index.html"><i>MM</i>Mehdi Moosaviun</a>
  <div class="tools">
@@ -60,6 +62,7 @@ def page(fname, title, desc, body, active=None, search=''):
 </main>
 {footer(p)}
 <dialog class="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="{p}js/bg-art.js"></script>
 <script src="{p}js/main.js"></script>
 </body>
 </html>'''
