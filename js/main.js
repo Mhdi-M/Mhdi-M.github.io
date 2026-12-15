@@ -32,6 +32,9 @@ if (lb) {
   document.querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => {
     const i = b.querySelector('img'); img.src = i.src; img.alt = i.alt; cap.textContent = i.alt; lb.showModal();
   }));
+  document.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => {
+    img.src = b.dataset.lb; img.alt = b.dataset.cap || ''; cap.textContent = b.dataset.cap || ''; lb.showModal();
+  }));
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) lb.close(); });
 }
 

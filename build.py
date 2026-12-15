@@ -15,6 +15,9 @@ LINKS = {
   'tonb': '',   # add TonbSoftware's website here when known, e.g. 'https://...'
   'iust': 'https://www.iust.ac.ir/en',
   'sanaz': 'https://sanazmotie.github.io/',
+  'arian': 'https://www.linkedin.com/in/arian-hajizadeh/',
+  'erfan': 'https://www.linkedin.com/in/erfan-riazati/',
+  'lenna': 'https://github.com/Lenna-Robotics-Research-Lab/Lenna-Mobile-Robot-ONE',
 }
 E = html.escape
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -176,7 +179,15 @@ page('index.html','S. Mehdi Moosaviun · Control and robotics engineer','Mehdi M
 
 # ---------------- About ----------------
 skills = [('Programming','Python, C/C++, MATLAB (Simulink and Simscape), PLC, LaTeX'),('Control and estimation','PID, Kalman filtering, sensor fusion, state estimation, Smith predictor'),('Controller boards','Arduino, ESP32, STM32 (ARM), Raspberry Pi, Jetson Nano'),('Robotics','ROS, ROS 2, RViz, Gazebo, Webots, LiDAR'),('Vision and ML','YOLOv8, OpenCV, KNN, image processing'),('Tools','Altium Designer, SolidWorks, Visual Studio, ISPSoft, Git, GitHub, GitLab')]
-certs = [('Intermediate Python','DataCamp','2024'),('Simscape Onramp','MathWorks','2024'),('Deep learning recognition using YOLOv8','Udemy','2024'),('Image processing in Python','DataCamp','2024'),('Foundations of Git','DataCamp','2024'),('Introduction to NumPy','DataCamp','2024'),('Supervised machine learning: regression and classification','DeepLearning.AI','2023'),('Neural networks and deep learning','DeepLearning.AI','2023'),('Introduction to the Internet of Things and embedded systems','UC Irvine','2023'),('MATLAB Onramp','MathWorks','2023'),('Introduction to artificial intelligence','IBM','2023'),('Crash course on Python','Google','2023')]
+certs = [('cert-intermediate-python','Intermediate Python','DataCamp','2024'),('cert-intro-python','Introduction to Python','DataCamp','2024'),('cert-simscape-onramp','Simscape Onramp','MathWorks','2024'),('cert-yolov8-udemy','Deep learning recognition using YOLOv8','Udemy','2024'),('cert-image-processing-python','Image processing in Python','DataCamp','2024'),('cert-foundations-git','Foundations of Git','DataCamp','2024'),('cert-github-concepts','GitHub Concepts','DataCamp','2024'),('cert-intro-numpy','Introduction to NumPy','DataCamp','2024'),('cert-understanding-ml','Understanding machine learning','DataCamp','2024'),('cert-prompt-engineering','Understanding prompt engineering','DataCamp','2024'),('cert-effective-leadership','Effective Leadership','HP LIFE','2024'),('cert-success-mindset','Success Mindset','HP LIFE','2024'),('cert-presenting-data','Presenting Data','HP LIFE','2024'),('cert-supervised-ml','Supervised machine learning: regression and classification','DeepLearning.AI','2023'),('cert-neural-networks-dl','Neural networks and deep learning','DeepLearning.AI','2023'),('cert-iot-embedded','Introduction to the Internet of Things and embedded systems','UC Irvine','2023'),('cert-matlab-onramp','MATLAB Onramp','MathWorks','2023'),('cert-intro-ai','Introduction to artificial intelligence','IBM','2023'),('cert-crash-course-python','Crash course on Python','Google','2023'),(None,'IELTS Academic: overall band 7.0 (C1)','British Council / IDP / Cambridge','2025')]
+def certcard(i, x):
+    slug, t, o, y = x
+    d = f'data-d="{i%3*60}"'
+    body = f'<div class="body"><span class="meta">{E(o)} · {y}</span><h3 style="font-size:17px">{E(t)}</h3></div>'
+    if not slug:
+        return f'<div class="card reveal" {d}>{body}</div>'
+    return (f'<button type="button" class="card cert reveal" {d} data-lb="{{P}}assets/img/certs/{slug}.jpg" data-cap="{E(t)} · {E(o)}, {y}">'
+            f'<div class="media"><img src="{{P}}assets/img/certs/{slug}.jpg" alt="Certificate: {E(t)}, {E(o)} {y}" loading="lazy" style="object-fit:contain"></div>{body}</button>')
 loop = '''<svg viewBox="0 0 760 300" role="img" aria-label="Animated feedback control loop: reference, controller, plant, sensor and estimator, with signals flowing around the loop" style="width:100%;height:auto">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9bfca"/></marker></defs>
 <g fill="none" stroke="#d9bfca" stroke-width="2" marker-end="url(#ah)">
@@ -222,16 +233,27 @@ about = f'''
 <section class="sec"><div class="w split" style="align-items:start">
  <div class="reveal"><p class="sub">Education</p><h2>B.Sc. Electrical Engineering, IUST</h2>
   <p class="lead" style="margin-top:16px">Control, Iran University of Science and Technology, Tehran, 2020 to 2025. Thesis on BLE indoor positioning with a LiDAR robot, supervised by Dr. Saeed Ebadollahi.</p>
-  <p style="color:var(--mute)">High school diploma in mathematics and physics, SAMPAD, Behbahan, 2016 to 2020.</p>
   <p style="color:var(--mute)">Languages: English (IELTS 7), Persian, Arabic.</p></div>
  <figure class="reveal" data-d="100" style="margin:0"><img src="{{P}}assets/img/graduation.jpg" alt="Graduation session at IUST" style="border-radius:20px;width:100%"><figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:10px">Graduation session at IUST.</figcaption></figure>
+</div></section>
+
+<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">Diploma</p><h2>High school: mathematics and physics at SAMPAD</h2>
+  <p class="lead" style="margin-top:16px">Talayehdaran High School, SAMPAD, Behbahan, 2017 to 2020. Final average 19.74 out of 20.</p></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>Before university I studied at Talayehdaran High School in Behbahan, a SAMPAD school (the National Organization for Development of Exceptional Talents) in the theoretical Mathematics and Physics track, from 2017 to 2020.</p>
+  <p>I graduated in 2020 with a final average of 19.74 out of 20. In the national university entrance exam that year I placed in the top 0.1% in mathematics among about 155,000 candidates and the top 0.5% in English among about 100,000, which carried a full scholarship for the B.Sc.</p>
+  <span class="tag">Mathematics and physics</span><span class="tag">SAMPAD</span><span class="tag">Average 19.74 / 20</span><span class="tag">Class of 2020</span>
+ </div>
 </div></section>
 
 <section class="sec white"><div class="w">
  <div class="head reveal"><div><p class="sub">Toolbox</p><h2>Skills</h2></div></div>
  <div class="grid">{''.join(f'<div class="card reveal" data-d="{i%3*70}"><div class="body"><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for i,(a,b) in enumerate(skills))}</div>
  <div class="head reveal" style="margin-top:80px"><div><p class="sub">Always learning</p><h2>Certificates and training</h2></div></div>
- <div class="grid">{''.join(f'<div class="card reveal" data-d="{i%3*60}"><div class="body"><span class="meta">{E(o)} · {y}</span><h3 style="font-size:17px">{E(t)}</h3></div></div>' for i,(t,o,y) in enumerate(certs))}</div>
+ <div class="grid certs">{''.join(certcard(i, x) for i, x in enumerate(certs))}</div>
+<style>.certs .card.cert{{border:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%;cursor:zoom-in}}.certs .card.cert .media{{background:#f5eef1;display:grid;place-items:center}}.certs .card.cert .media img{{padding:10px;object-fit:contain}}.certs .card.cert:hover{{transform:translateY(-6px);box-shadow:0 0 0 1px #dcc7cf,0 30px 50px -30px rgba(80,20,40,.45)}}</style>
+ <p style="color:var(--mute);font-size:15px;margin-top:16px">Click any certificate to enlarge it.</p>
 </div></section>
 
 <section class="sec"><div class="w split" style="align-items:start">
@@ -283,17 +305,17 @@ P = [
  ('projects/pack-parser.html','adas-test-screen.jpg','2025 – now · SoftwareMotion','Pack Parser','Reads ADAS camera recordings without the vendor software, syncs them with MDF4 vehicle data, and measures AEB, FCW and LDW timing.','software',None),
  ('projects/ble-robot.html','ble-robot-2.jpg','2025 · B.Sc. thesis','BLE indoor positioning robot','A LiDAR robot that collects Bluetooth signal data across a building, with KNN and Kalman filtering.','robotics control',None),
  ('projects/tnbot.html','tnbot-sim-gazebo.jpg','2025 · TonbSoftware','TNBot warehouse robot','ROS 2 perception, navigation and control for an industrial warehouse robot.','robotics',None),
- (None,'self-balancing-robot.svg','Apr – Jun 2024','Self-balancing robot with PID control','Modelling and simulation, PID controller design and a custom PCB for a two-wheeled balancing robot.','control embedded',None),
+ ('projects/self-balancing-robot.html','self-balancing-robot.svg','Apr – Jun 2024','Self-balancing robot with PID control','Modelling and simulation, PID controller design and a custom PCB for a two-wheeled balancing robot.','control embedded',None),
  (None,'dc-motor-hil.svg','May 2024','DC motor control with hardware in the loop','Speed control of a DC motor with Simulink Desktop Real-Time and an Arduino.','control embedded',None),
- (None,'aerial-vehicle-detection.svg','Apr 2024','Aerial vehicle detection and tracking','Object detection and tracking to identify aerial vehicles, built on YOLOv8.','vision',None),
- (L['github']+'/Fleet-Driver-Monitoring-and-Management-using-IoT','accident-alert-gps.svg','Nov 2023 – Feb 2024','Accident alert and live GPS tracking','An IoT system with ESP32, SIM800L and MPU6050 on ThingsBoard that monitors drivers and sends accident alerts.','embedded',None),
+ ('projects/aerial-vehicle-detection.html','aerial-vehicle-detection.svg','Apr 2024','Aerial vehicle detection and tracking','Object detection and tracking to identify aerial vehicles, built on YOLOv8.','vision',None),
+ ('projects/accident-alert-gps.html','accident-alert-gps.svg','Nov 2023 – Feb 2024','Accident alert and live GPS tracking','An IoT system with ESP32, SIM800L and MPU6050 on ThingsBoard that monitors drivers and sends accident alerts.','embedded',None),
  (L['github']+'/Industrial-Control-Simulink','industrial-controller.svg','Dec 2023 – Jan 2024','Industrial controller simulation','PID tuning and a Smith predictor for a process with dead time, in MATLAB and Simulink.','control',None),
  (L['github']+'/Modern-Control-Simulation','modern-control-paper.svg','2023 – 2024','Modern control: paper simulation','Analysing a research paper on advanced control techniques and reproducing it in MATLAB.','control',None),
  (L['github']+'/Modern-Control-TransferFunction','transfer-function.svg','2023 – 2024','Transfer function analysis','Modelling a transfer function, designing a control strategy and simulating it in MATLAB.','control',None),
  (L['github']+'/Signal-processing','signal-processing.svg','2023','Signal processing for communication','Six MATLAB assignments on signal processing for communication systems.','software',None),
  (None,'stm32-signal-generator.svg','Jun – Jul 2023','Signal generator on STM32','Selectable waveforms, controlled from an LCD menu or serial commands.','embedded',None),
  (None,'hill-cipher.svg','Jun 2023','Hill cipher in Python','Linear-algebra-based encryption and decryption with NumPy.','software',None),
- (None,'colour-sorting-robot.svg','Mar 2023','Colour-sorting robot','An Arduino robot with a camera that detects coloured circles and adjusts its path to sort them.','robotics vision embedded',None),
+ ('projects/colour-sorting-robot.html','colour-sorting-robot.svg','Mar 2023','Colour-sorting robot','An Arduino robot with a camera that detects coloured circles and adjusts its path to sort them.','robotics vision embedded',None),
 ]
 def pcard(x, i):
     href, img, meta, t, d, cat, vid = x
@@ -311,7 +333,7 @@ projects = f'''
 <section class="hero"><div class="w split">
  <div><div class="crumbs"><a href="{{P}}index.html">Home</a><span>/</span><span>Projects</span></div>
   <h1>Projects, from PCBs to vehicles.</h1>
-  <p class="lead">Fifteen projects across control, robotics, embedded systems and vision. The first four have full case studies.</p></div>
+  <p class="lead">Fifteen projects across control, robotics, embedded systems and vision. Eight of them have full case studies.</p></div>
  <div class="stage"><canvas id="pid" role="img" aria-label="Animation: step responses of a control loop becoming smoother as a PID controller is tuned"></canvas></div>
 </div></section>
 <section class="sec"><div class="w">
@@ -345,9 +367,22 @@ case('projects/aeb-adas.html','ADAS and AEB','ADAS sensor fusion and automatic e
  <p>Our team validated an AEB function on a test vehicle at an automotive field-test complex, using a soft target car, as shown in the video below.</p>
  <span class="tag">Kalman filter</span><span class="tag">Sensor fusion</span><span class="tag">State estimation</span><span class="tag">C++</span><span class="tag">ADAS</span></div>
 </div></section>
+<section class="sec"><div class="w"><div class="head reveal"><div><p class="sub">The functions</p><h2>FCW, AEB and LDW: what each one decides</h2><p class="lead">The three functions share the same inputs: the fused object list, the lane model and the vehicle signals. They differ in the decision they make and in what a test has to measure.</p></div></div>
+<div class="grid">{''.join(f'<div class="card reveal" data-d="{i*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('FCW','Forward collision warning','Warns the driver when a collision with the vehicle ahead becomes likely because the time to collision is falling below a threshold. A test measures the lead time between the warning and the driver braking, and the time to collision and gap at the moment of the warning.'),('AEB','Automatic emergency braking','Brakes by itself when the driver does not react in time. A test measures the brake onset delay, the deceleration reached, the time to collision and gap at the start of braking, and whether the car stopped short of the target.'),('LDW','Lane departure warning','Warns when the car is about to cross a lane marking without indicating. A test measures the time and the lateral distance between the warning and the crossing of the line.')]))}</div></div></section>
+<section class="sec white"><div class="w"><div class="head reveal"><div><p class="sub">The procedure</p><h2>From a test drive to a verdict</h2><p class="lead">Every run follows the same five steps. The numbers are only comparable because the order never changes.</p></div></div>
+<ul class="rows reveal" data-d="100">{''.join(f'<li><span class="when">{a}</span><div><h3>{b}</h3><p>{c}</p></div></li>' for a,b,c in [('1 · Scenario','Define the test','Which function is under test, at which speed, against which target, and what the pass criteria are: thresholds on time to collision, gap and deceleration.'),('2 · Record','Log the run','Each run produces two recordings: what the camera and the perception stack saw (.pack: detections, lanes, ego motion and the AEB and FCW flags) and the vehicle measurements in an ASAM MDF4 file (speed, brake, steering, yaw and accelerations).'),('3 · Synchronise','Put both recordings on one clock','The camera and the vehicle bus each have their own clock. The two are aligned before any number is computed: first by their wall-clock start, then by matching the speed in both recordings and confirming with the moments the car stops and moves off.'),('4 · Extract','Measure the event window','The AEB, FCW and LDW windows are cut out and measured: FCW lead time, brake onset delay, deceleration, time to collision, minimum gap, lane distance and LDW timing.'),('5 · Verdict','Judge and report','Each run is checked against the criteria, the runs are compared side by side, and the results go out as a report with the frames behind every number.')])}</ul></div></section>
 <section class="sec dark"><div class="w"><div class="head reveal"><div><p class="sub">Field test</p><h2>AEB test with a soft target</h2></div></div>
  <div class="stage reveal"><video src="{{P}}assets/video/aeb-test.mp4" poster="{{P}}assets/img/aeb-test-poster.jpg" controls muted playsinline preload="metadata" style="width:100%"></video></div>
- <div style="margin-top:28px">{gal([('aeb-test-truck.jpg','Test vehicle and soft target on the test road','wide'),('adas-test-screen.jpg','Reviewing a test drive','tall'),('adas-detection.jpg','Camera perception output during a drive','full')])}</div></div></section>''',
+ <div style="margin-top:28px">{gal([('aeb-test-truck.jpg','Test vehicle and soft target on the test road','wide'),('adas-test-screen.jpg','Reviewing a test drive','tall'),('adas-detection.jpg','Camera perception output during a drive','full')])}</div></div></section>
+<section class="sec"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">My work</p><h2>The estimation layer, and the tool that checks it</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>I work on the layer between the sensors and the decision: Kalman-filter-based sensor fusion and state estimation in C++, turning noisy, late and sometimes missing detections into a stable estimate of where objects are and how they move, so that FCW and AEB logic can trust it.</p>
+  <p>Our team validated an AEB function on a test vehicle at an automotive field-test complex with a soft target. Seeing how much of a test drive is spent reviewing recordings led me to build Pack Parser, a desktop tool that reads the camera and perception recordings without the vendor software, syncs them with the MDF4 vehicle data and computes the AEB, FCW and LDW metrics against the criteria.</p>
+  <div class="btns" style="margin-top:20px"><a class="btn solid" href="{{P}}projects/pack-parser.html">Pack Parser case study {ARROW}</a></div>
+  <span class="tag" style="margin-top:20px">Kalman filter</span><span class="tag">AEB</span><span class="tag">FCW</span><span class="tag">LDW</span><span class="tag">Test validation</span>
+ </div>
+</div></section>''',
  f'<a class="btn solid" href="{{P}}projects/pack-parser.html">Next: Pack Parser {ARROW}</a>')
 
 case('projects/pack-parser.html','Pack Parser','Pack Parser: an ADAS test recording review tool',
@@ -363,7 +398,9 @@ case('projects/pack-parser.html','Pack Parser','Pack Parser: an ADAS test record
 <section class="sec dark"><div class="w"><div class="head reveal"><div><p class="sub">Measured, not assumed</p><h2>Synchronisation that works for every file pair</h2><p class="lead">The pack file name and the MF4 header each carry a wall-clock start, which gives a first guess within about one second. Pack Parser then finds the exact offset by matching the vehicle speed in both recordings at 10 ms resolution, and confirms it with the moments the car stops and moves off. A pack and an MF4 from different runs are reported as a mismatch instead of being forced together.</p></div></div>
 <div class="grid">{''.join(f'<div class="card reveal" data-d="{i*70}"><div class="body"><h3 style="font-size:clamp(30px,3.4vw,40px);font-weight:800">{a}</h3><p>{b}</p></div></div>' for i,(a,b) in enumerate([('0.19–0.41 km/h','Speed residual after syncing the five reference recordings, with a single clear optimum'),('0.064 km/h','Median difference between the on-screen speed and the MF4, over 4,885 synchronised frames'),('±0.5 s','Stop and start moments must line up in both recordings to confirm the offset')]))}</div></div></section>
 <section class="sec"><div class="w"><div class="head reveal"><div><p class="sub">What it does</p><h2>From raw recording to a verdict</h2></div></div>
-<div class="grid two">{''.join(f'<div class="card reveal" data-d="{i%2*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Review','Camera with perception overlay','The camera view with boxes, lanes and projections drawn at the right scale, plus object, bird’s-eye, 3D and odometry views, all on one timeline.'),('Analyse','AEB, FCW and LDW metrics','FCW lead time, brake onset delay, deceleration, time to collision, minimum gap, lane distance and LDW timing, with a verdict against optional criteria.'),('Compare','Runs side by side','Compare several runs with speed traces and cameras aligned at the AEB decision, or get one row per run in a batch dashboard with CSV and HTML export.'),('Automate','Events, exports and agents','Extract every AEB, FCW and LDW event as images with CSV and JSON, save analysis bundles, and drive the whole app through a documented API with 71 methods, also over MCP.')]))}</div></div></section>""",
+<div class="grid two">{''.join(f'<div class="card reveal" data-d="{i%2*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Review','Camera with perception overlay','The camera view with boxes, lanes and projections drawn at the right scale, plus object, bird’s-eye, 3D and odometry views, all on one timeline.'),('Analyse','AEB, FCW and LDW metrics','FCW lead time, brake onset delay, deceleration, time to collision, minimum gap, lane distance and LDW timing, with a verdict against optional criteria.'),('Compare','Runs side by side','Compare several runs with speed traces and cameras aligned at the AEB decision, or get one row per run in a batch dashboard with CSV and HTML export.'),('Automate','Events, exports and agents','Extract every AEB, FCW and LDW event as images with CSV and JSON, save analysis bundles, and drive the whole app through a documented API with 71 methods, also over MCP.')]))}</div></div></section>
+<section class="sec white"><div class="w"><div class="head reveal"><div><p class="sub">Screens</p><h2>The tool on screen</h2><p class="lead">Click any screen to enlarge it.</p></div></div>
+{gal([('pack-parser/pack-main.jpg','Analysis view: the camera with perception overlays beside the vehicle signals and the timeline','wide'),('pack-parser/pack-graphs.jpg','Signal and sync: vehicle signals aligned with the camera',''),('pack-parser/pack-tests.jpg','Pass/fail panel with the test cases, results and details',''),('pack-parser/pack-setup.jpg','Pack Parser setup: signal and sync, labels and export',''),('pack-parser/pack-multicam.jpg','Multi-view: the same moment shown in a 2x2 grid of views',''),('pack-parser/pack-view.jpg','Reviewing a single frame with lane and object overlays','')])}</div></section>""",
  f'<a class="btn solid" href="{{P}}projects/ble-robot.html">Next: BLE positioning robot {ARROW}</a>')
 
 case('projects/ble-robot.html','BLE positioning robot','A robot that maps Bluetooth signals indoors',
@@ -373,9 +410,22 @@ case('projects/ble-robot.html','BLE positioning robot','A robot that maps Blueto
  <div class="reveal"><p class="sub">The idea</p><h2>Let the robot collect the dataset</h2></div>
  <div class="reveal" data-d="100" style="font-size:18px"><p>Fingerprint-based indoor positioning needs a map of signal strength: at many known points in a building, what RSSI does each beacon give? Collecting that by hand means standing at hundreds of marked spots. Instead, the robot drives through the building, localises itself with its LiDAR, and records the RSSI of every fixed BLE beacon as it goes, producing a labelled dataset automatically.</p></div>
 </div>
-<div class="w" style="margin-top:48px">{gal([('ble-robot-2.jpg','The finished robot with its LiDAR on top','wide'),('ble-robot-parts.jpg','Electronics and wiring on the bench',''),('ble-robot-1.jpg','Top view of the platform',''),('thesis-talk.jpg','Presenting the thesis',''),('thesis-defense.jpg','Thesis defense','')])}</div></section>
+<div class="w" style="margin-top:48px">{gal([('ble-robot-2.jpg','The finished robot with its LiDAR on top','wide'),('ble-tag.jpg','The BLE tag I built for the positioning experiments',''),('ble-robot-parts.jpg','Electronics and wiring on the bench',''),('ble-robot-1.jpg','Top view of the platform',''),('thesis-talk.jpg','Presenting the thesis',''),('thesis-defense.jpg','Thesis defense','')])}</div></section>
+<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">Platform and references</p><h2>The robot underneath, and who built it</h2>
+  <p class="lead" style="margin-top:16px">The platform is a two-layer differential-drive robot. Its reference design is the open-source Lenna Mobile Robot ONE from Lenna Robotics Research Lab.</p></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>The robot has two controllers. A high-level computer, an NVIDIA Jetson Nano running ROS with a LiDAR, handles localisation and navigation. A low-level microcontroller board drives the motors and reads the sensors. The two talk over UART. That architecture, the mechanics and the low-level board were designed and published by <a href="{L['arian']}">Arian Hajizadeh</a> and <a href="{L['erfan']}">Erfan Riazati</a> as <a href="{L['lenna']}">Lenna Mobile Robot ONE</a>; I used it as the reference for the robot side of the thesis.</p>
+  <p>My contribution is everything on the BLE side: the BLE tag and receiver nodes, the collection procedure that moves the robot through the building and samples the RSSI of every fixed beacon, the labelled dataset, the beacon-placement simulation, and the KNN and Kalman localisation built on that data.</p>
+ </div>
+</div></section>
 <section class="sec"><div class="w"><div class="head reveal"><div><p class="sub">How it was built</p><h2>Four parts of the system</h2></div></div>
-<div class="grid two">{''.join(f'<div class="card reveal" data-d="{i%2*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Hardware','Robot platform','A mobile robot carrying a LiDAR, ESP32 BLE receivers and a Jetson Nano as the onboard computer.'),('Simulation','Beacon placement','Simulation to choose where to place the BLE beacons for the best coverage before deploying them.'),('Learning','KNN localisation','The collected RSSI fingerprints trained a K-nearest-neighbours model to estimate position.'),('Estimation','Kalman filter','A Kalman filter fused the robot motion and LiDAR data to make the position estimate more accurate and stable.')]))}</div></div></section>''',
+<div class="grid two">{''.join(f'<div class="card reveal" data-d="{i%2*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Hardware','Robot platform','A mobile robot carrying a LiDAR, ESP32 BLE receivers and a Jetson Nano as the onboard computer.'),('Simulation','Beacon placement','Simulation to choose where to place the BLE beacons for the best coverage before deploying them.'),('Learning','KNN localisation','The collected RSSI fingerprints trained a K-nearest-neighbours model to estimate position.'),('Estimation','Kalman filter','A Kalman filter fused the robot motion and LiDAR data to make the position estimate more accurate and stable.')]))}</div></div></section>
+<section class="sec white"><div class="w"><div class="head reveal"><div><p class="sub">References</p><h2>The platform and its authors</h2></div></div>
+<ul class="rows reveal">
+ <li><span class="when">Platform</span><div><h3><a href="{L['lenna']}">Lenna Mobile Robot ONE</a></h3><p>Open-source ROS-based mobile robot with a two-layer hierarchical control architecture, by Lenna Robotics Research Lab. The repository also cites the paper: Riazati, Hajizadeh and Esmaeilzadeh, “Design and Implementation of a Modular ROS-Based Mobile Robot with Hierarchical Control”, ICEE 2025, doi:10.1109/ICEE67339.2025.11213761.</p></div></li>
+ <li><span class="when">People</span><div><h3><a href="{L['arian']}">Arian Hajizadeh</a> and <a href="{L['erfan']}">Erfan Riazati</a></h3><p>Co-founders of Lenna Robotics Research Lab and authors of the Lenna Mobile Robot platform.</p></div></li>
+</ul></div></section>''',
  f'<a class="btn solid" href="{{P}}projects/tnbot.html">Next: TNBot {ARROW}</a>')
 
 case('projects/tnbot.html','TNBot','TNBot: an industrial warehouse robot',
@@ -389,6 +439,58 @@ case('projects/tnbot.html','TNBot','TNBot: an industrial warehouse robot',
 <div class="w" style="margin-top:48px">{gal([('tnbot-sim-gazebo.jpg','Simulated warehouse in Gazebo','wide'),('tnbot-sim-rviz.jpg','Map and costmap in RViz','')])}</div></section>''',
  f'<a class="btn solid" href="{{P}}projects/aeb-adas.html">Next: ADAS and AEB {ARROW}</a>')
 
+case('projects/self-balancing-robot.html','Self-balancing robot','Self-balancing robot with PID control',
+ 'A two-wheeled balancing robot: modelled in Simulink, held upright by a PID loop on an ESP32 and an MPU6050, and built as a working prototype on a custom board.',
+ [('When','April to June 2024'),('Role','Design, simulation, PCB, firmware'),('Hardware','ESP32, MPU6050, two DC motors'),('Tools','Simulink Multibody, PID, custom PCB')],
+ f'''<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">The idea</p><h2>An inverted pendulum is only stable when it is controlled</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>A two-wheeled balancing robot is an inverted pendulum: the further it tilts, the faster it falls. The controller has to measure the tilt many times a second and drive the wheels toward the fall to keep the body upright.</p>
+  <p>I took the project from mechanics to a working prototype: the mechanical design, a model of the robot in MATLAB Simulink's Multibody module, PID controller design, a custom PCB for the electronics, and the firmware that runs the loop on an ESP32 reading an MPU6050. The prototype balanced and recovered from disturbances, which validated the PID design.</p>
+  <span class="tag">ESP32</span><span class="tag">MPU6050</span><span class="tag">PID</span><span class="tag">Simulink Multibody</span><span class="tag">PCB design</span></div>
+</div>
+<div class="w" style="margin-top:48px">{gal([('projects/self-balancing-1.jpg','The assembled balancing robot: ESP32, MPU6050 and motor driver','wide'),('projects/self-balancing-2.jpg','The robot on the bench during testing','')])}</div></section>''',
+ f'<a class="btn solid" href="{{P}}projects.html">All projects {ARROW}</a>')
+
+case('projects/aerial-vehicle-detection.html','Aerial detection','Object detection and tracking for aerial vehicle identification',
+ 'A YOLOv8 model trained for 100 epochs and deployed in a real-time video pipeline with OpenCV and ByteTrack to detect and follow aerial vehicles.',
+ [('When','April 2024'),('Model','YOLOv8l, 100 epochs'),('Dataset','COCO8'),('Tracking','ByteTrack, OpenCV')],
+ f'''<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">The idea</p><h2>Detect it in a frame, then follow it frame by frame</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>I trained a YOLOv8l model on the COCO8 dataset for 100 epochs on Google Colab and read the training from the loss and metric curves: box, classification and DFL losses, precision, recall and mAP.</p>
+  <p>For tracking, the trained model was deployed in a real-time video pipeline written in VS Code. Each frame is processed, the detections are handed to ByteTrack (bytetrack.yaml) and the aerial objects are followed frame by frame, with boxes and identifiers drawn over the video.</p>
+  <span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">ByteTrack</span><span class="tag">Google Colab</span><span class="tag">Python</span></div>
+</div>
+<div class="w" style="margin-top:48px">{gal([('projects/aerial-1.jpg','Training and prediction in the YOLOv8 notebook','wide'),('projects/aerial-2.jpg','Training curves over 100 epochs: losses, precision, recall and mAP','')])}</div></section>''',
+ f'<a class="btn solid" href="{{P}}projects.html">All projects {ARROW}</a>')
+
+case('projects/accident-alert-gps.html','Accident alert','Accident alert system with live GPS tracking',
+ 'An IoT device for fleet safety: it reads acceleration, detects a crash, and sends an SMS with coordinates while streaming the data to ThingsBoard.',
+ [('When','November 2023 to February 2024'),('Hardware','ESP32, SIM800L, MPU6050'),('Platform','ThingsBoard IoT'),('Alert','SMS with GPS coordinates')],
+ f'''<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">The idea</p><h2>A crash is a shape in the acceleration data</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>The device sits in a vehicle and watches the accelerometer. Sudden deceleration or abnormal acceleration outside the normal driving envelope is taken as an accident: the ESP32 then sends an SMS with the GPS coordinates to a preset number and pushes the same data to ThingsBoard, where the vehicle can be followed live.</p>
+  <p>It runs from a battery pack so it keeps working in transit, and the location can also be requested by message. The aim was a cheap, scalable way to watch driver safety and vehicle location remotely in logistics fleets.</p>
+  <span class="tag">ESP32</span><span class="tag">SIM800L</span><span class="tag">MPU6050</span><span class="tag">ThingsBoard</span><span class="tag">GPS</span><span class="tag">IoT</span></div>
+</div>
+<div class="w" style="margin-top:48px">{gal([('projects/accident-alert-1.jpg','ESP32, SIM800L and MPU6050 wired on the breadboard while testing the alert firmware','wide'),('projects/accident-alert-2.jpg','The battery-powered prototype','')])}</div></section>''',
+ f'<a class="btn solid" href="{{P}}projects.html">All projects {ARROW}</a>')
+
+case('projects/colour-sorting-robot.html','Colour sorting robot','Colour sorting robot using Arduino and a camera',
+ 'An Arduino robot with a camera that detects coloured circles and steers each one onto the path for its colour.',
+ [('When','March to April 2023'),('Hardware','Arduino, camera, servo motors'),('Method','Colour detection, path adjustment'),('Bench','Wooden frame, chute and collector')],
+ f'''<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">The idea</p><h2>See the colour, then change the path</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>A camera module on an Arduino watches the objects in front of the robot. When it recognises a colour, the robot adjusts its path with a servo-driven mechanism so the object ends up in the bin for that colour instead of continuing straight.</p>
+  <p>The project combined embedded vision with real-time motion control: the colour decision and the path change happen while the objects keep moving, which is what makes it a sorting machine rather than a classifier.</p>
+  <span class="tag">Arduino</span><span class="tag">Camera</span><span class="tag">Servo</span><span class="tag">Computer vision</span><span class="tag">Embedded</span></div>
+</div>
+<div class="w" style="margin-top:48px">{gal([('projects/colour-sorting-1.jpg','The sorting rig: servo-driven discs and chute on a wooden frame','wide'),('projects/colour-sorting-2.jpg','Coloured balls collected at the end of the chute','')])}</div></section>''',
+ f'<a class="btn solid" href="{{P}}projects.html">All projects {ARROW}</a>')
+
 # ---------------- Experience ----------------
 jobs = [('Sep 2025 – now','Algorithm and embedded software engineer',co('SoftwareMotion Co.',L['swmotion'])+', Suzhou, China (hybrid)','ADAS algorithms for autonomous vehicles, focusing on Kalman-filter-based sensor fusion and state estimation. Built Pack Parser, a test recording review tool.','projects/aeb-adas.html'),
  ('Apr 2023 – now','Research assistant','<a href="'+L['iust']+'">Controls and Artificial Intelligence Lab, IUST</a>','Robotics and computer vision for real-time BLE data collection, under Dr. Saeed Ebadollahi. Lab and project manager for the research assistants. Two papers.','research.html'),
@@ -397,6 +499,13 @@ jobs = [('Sep 2025 – now','Algorithm and embedded software engineer',co('Softw
  ('Summer 2024','Robotics teacher','Novin Zehn Robotic Academy, Tehran','Taught robotics to young students.',None),
  ('Jun – Sep 2023','Industrial robotics and instrumentation intern','Maroon Dam Company','Hands-on work with the instrumentation and control systems of a dam.',None),
  ('2020 – 2022','Mathematics and physics teacher','Khourshid Institute, Khuzestan','Taught high-school mathematics and physics.',None)]
+jobpic = {'Algorithm and embedded software engineer': ('swm-team.jpg','With the SoftwareMotion team.')}
+def jrow(d, t, o, x, lk):
+    pic = jobpic.get(t)
+    fig = (f'<figure style="margin:18px 0 0"><img src="{{P}}assets/img/{pic[0]}" alt="{E(pic[1])}" loading="lazy" style="border-radius:14px;max-width:460px;width:100%">'
+           f'<figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:8px">{E(pic[1])}</figcaption></figure>') if pic else ''
+    more = f'<a href="{{P}}{lk}" style="font:700 15px/1 var(--h)">Read more</a>' if lk else ''
+    return f'<li class="reveal"><span class="when">{E(d)}</span><div><h3>{E(t)}</h3><div class="org">{o}</div><p>{E(x)}</p>{more}{fig}</div></li>'
 experience = f'''
 <section class="hero"><div class="w">
  <div class="crumbs"><a href="{{P}}index.html">Home</a><span>/</span><span>Experience</span></div>
@@ -405,7 +514,7 @@ experience = f'''
 </div></section>
 <section class="sec white"><div class="w">
  <div class="head reveal"><div><p class="sub">Work</p><h2>Experience</h2></div><a class="btn" href="{{P}}assets/Mehdi-Moosaviun-CV.pdf">Download CV {DL}</a></div>
- <ul class="rows">{''.join(f'<li class="reveal"><span class="when">{E(d)}</span><div><h3>{E(t)}</h3><div class="org">{o}</div><p>{E(x)}</p>{f'<a href="{{P}}{lk}" style="font:700 15px/1 var(--h)">Read more</a>' if lk else ''}</div></li>' for d,t,o,x,lk in jobs)}</ul>
+ <ul class="rows">{''.join(jrow(*j) for j in jobs)}</ul>
 </div></section>
 {TEACH}
 '''
