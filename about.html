@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · S. Mehdi Moosaviun</title>
+<meta name="claude:search" content="Multi-page personal portfolio website of a control and robotics engineer, with pages for research, projects, experience and robotics competitions. Dark plum and garnet hero sections with live robotics and control animations, light content sections with photo cards and galleries.">
+<meta name="description" content="About Mehdi Moosaviun: education, skills, certificates and story.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238e2443'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="index.html"><i>MM</i>Mehdi Moosaviun</a>
+ <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html" aria-current=page>About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<section class="hero"><div class="w split">
+ <div><div class="crumbs"><a href="index.html">Home</a><span>/</span><span>About</span></div>
+  <h1>Engineer, researcher, teacher.</h1>
+  <p class="lead">Electrical engineer specialising in control systems and robotics, working where theory has to survive real hardware: noisy sensors, drifting clocks, and robots that don't drive where you told them to.</p></div>
+ <div class="stage" style="max-width:440px;justify-self:end"><img src="assets/img/mehdi-desk.jpg" alt="Mehdi working at a competition desk" style="width:100%;aspect-ratio:4/5;object-fit:cover"></div>
+</div></section>
+
+<section class="sec white"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">My story</p><h2>From Khuzestan to ADAS engineering</h2></div>
+ <div class="reveal" data-d="100" style="font-size:18px">
+  <p>I grew up in Khuzestan, studied mathematics and physics at SAMPAD, Iran's school for exceptional talents, and went on to study electrical engineering at Iran University of Science and Technology (IUST) in Tehran.</p>
+  <p>At IUST I specialised in control. I joined the Controls and Artificial Intelligence Lab under Dr. Saeed Ebadollahi, where I worked on robotics and computer vision for indoor positioning, managed the lab's projects, and co-authored two papers. My B.Sc. thesis was a LiDAR robot that collects Bluetooth signal data across a building.</p>
+  <p>Along the way I interned on instrumentation and control at Maroon Dam Company and on the TNBot warehouse robot at TonbSoftware. Since September 2025 I've been an algorithm and embedded software engineer at <a href="https://sw-motion.cn/">SoftwareMotion</a>, building Kalman-filter-based sensor fusion and state estimation for ADAS.</p>
+  <p>I also love teaching. I've assisted or taught nine university courses, often as head TA, and I help run robotics competitions as a judge and referee.</p>
+ </div>
+</div></section>
+
+<section class="sec dark"><div class="w">
+ <div class="head reveal"><div><p class="sub">How I think</p><h2>Every problem is a feedback loop</h2><p class="lead">Measure, estimate what's really happening, decide, act, and measure again. Most of my work lives in the bottom half of this loop: turning imperfect sensor data into an estimate a controller can trust.</p></div></div>
+ <div class="stage reveal" style="padding:clamp(16px,3vw,36px)"><svg viewBox="0 0 760 300" role="img" aria-label="Animated feedback control loop: reference, controller, plant, sensor and estimator, with signals flowing around the loop" style="width:100%;height:auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9bfca"/></marker></defs>
+<g fill="none" stroke="#d9bfca" stroke-width="2" marker-end="url(#ah)">
+<path id="w1" d="M30 110H112"/><path id="w2" d="M148 110H238"/><path id="w3" d="M378 110H468"/><path id="w4" d="M608 110H728"/>
+<path id="w5" d="M668 110V230H608"/><path id="w6" d="M468 230H378"/><path id="w7" d="M238 230H130V128"/></g>
+<g font-family="Schibsted Grotesk,sans-serif" font-weight="700" text-anchor="middle">
+<circle cx="130" cy="110" r="18" fill="#1d1018" stroke="#ff86a3" stroke-width="2"/><text x="130" y="116" fill="#fff" font-size="18">Σ</text>
+<rect x="238" y="80" width="140" height="60" rx="12" fill="#2a1520" stroke="#ff86a3" stroke-width="2"/><text x="308" y="107" fill="#fff" font-size="16">Controller</text><text x="308" y="126" fill="#d9bfca" font-size="12" font-weight="500">PID, MPC</text>
+<rect x="468" y="80" width="140" height="60" rx="12" fill="#2a1520" stroke="#fff" stroke-width="2"/><text x="538" y="107" fill="#fff" font-size="16">Plant</text><text x="538" y="126" fill="#d9bfca" font-size="12" font-weight="500">robot, vehicle, motor</text>
+<rect x="468" y="200" width="140" height="60" rx="12" fill="#2a1520" stroke="#8ec5ff" stroke-width="2"/><text x="538" y="227" fill="#fff" font-size="16">Sensors</text><text x="538" y="246" fill="#d9bfca" font-size="12" font-weight="500">LiDAR, camera, BLE</text>
+<rect x="238" y="200" width="140" height="60" rx="12" fill="#2a1520" stroke="#8ec5ff" stroke-width="2"/><text x="308" y="227" fill="#fff" font-size="16">Estimator</text><text x="308" y="246" fill="#d9bfca" font-size="12" font-weight="500">Kalman filter</text>
+<text x="40" y="98" fill="#d9bfca" font-size="13" font-weight="500" text-anchor="start">goal</text><text x="720" y="98" fill="#d9bfca" font-size="13" font-weight="500" text-anchor="end">output</text><text x="118" y="150" fill="#d9bfca" font-size="14">−</text></g>
+<g><circle r="5" fill="#ff86a3"><animateMotion dur="1s" repeatCount="indefinite" begin="0s"><mpath href="#w1"/></animateMotion></circle>
+<circle r="5" fill="#ff86a3"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".3s"><mpath href="#w2"/></animateMotion></circle>
+<circle r="5" fill="#fff"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".6s"><mpath href="#w3"/></animateMotion></circle>
+<circle r="5" fill="#fff"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".2s"><mpath href="#w4"/></animateMotion></circle>
+<circle r="5" fill="#8ec5ff"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".9s"><mpath href="#w5"/></animateMotion></circle>
+<circle r="5" fill="#8ec5ff"><animateMotion dur="1.2s" repeatCount="indefinite" begin=".4s"><mpath href="#w6"/></animateMotion></circle>
+<circle r="5" fill="#8ec5ff"><animateMotion dur="1.4s" repeatCount="indefinite" begin=".7s"><mpath href="#w7"/></animateMotion></circle></g></svg></div>
+</div></section>
+
+<section class="sec"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">Education</p><h2>B.Sc. Electrical Engineering, IUST</h2>
+  <p class="lead" style="margin-top:16px">Control, Iran University of Science and Technology, Tehran, 2020 to 2025. Thesis on BLE indoor positioning with a LiDAR robot, supervised by Dr. Saeed Ebadollahi.</p>
+  <p style="color:var(--mute)">High school diploma in mathematics and physics, SAMPAD, Behbahan, 2016 to 2020.</p>
+  <p style="color:var(--mute)">Languages: English (IELTS 7), Persian, Arabic.</p></div>
+ <figure class="reveal" data-d="100" style="margin:0"><img src="assets/img/graduation.jpg" alt="Graduation session at IUST" style="border-radius:20px;width:100%"><figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:10px">Graduation session at IUST.</figcaption></figure>
+</div></section>
+
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Toolbox</p><h2>Skills</h2></div></div>
+ <div class="grid"><div class="card reveal" data-d="0"><div class="body"><h3>Programming</h3><p>Python, C/C++, MATLAB (Simulink and Simscape), PLC, LaTeX</p></div></div><div class="card reveal" data-d="70"><div class="body"><h3>Control and estimation</h3><p>PID, Kalman filtering, sensor fusion, state estimation, Smith predictor</p></div></div><div class="card reveal" data-d="140"><div class="body"><h3>Controller boards</h3><p>Arduino, ESP32, STM32 (ARM), Raspberry Pi, Jetson Nano</p></div></div><div class="card reveal" data-d="0"><div class="body"><h3>Robotics</h3><p>ROS, ROS 2, RViz, Gazebo, Webots, LiDAR</p></div></div><div class="card reveal" data-d="70"><div class="body"><h3>Vision and ML</h3><p>YOLOv8, OpenCV, KNN, image processing</p></div></div><div class="card reveal" data-d="140"><div class="body"><h3>Tools</h3><p>Altium Designer, SolidWorks, Visual Studio, ISPSoft, Git, GitHub, GitLab</p></div></div></div>
+ <div class="head reveal" style="margin-top:80px"><div><p class="sub">Always learning</p><h2>Certificates and training</h2></div></div>
+ <div class="grid"><div class="card reveal" data-d="0"><div class="body"><span class="meta">DataCamp · 2024</span><h3 style="font-size:17px">Intermediate Python</h3></div></div><div class="card reveal" data-d="60"><div class="body"><span class="meta">MathWorks · 2024</span><h3 style="font-size:17px">Simscape Onramp</h3></div></div><div class="card reveal" data-d="120"><div class="body"><span class="meta">Udemy · 2024</span><h3 style="font-size:17px">Deep learning recognition using YOLOv8</h3></div></div><div class="card reveal" data-d="0"><div class="body"><span class="meta">DataCamp · 2024</span><h3 style="font-size:17px">Image processing in Python</h3></div></div><div class="card reveal" data-d="60"><div class="body"><span class="meta">DataCamp · 2024</span><h3 style="font-size:17px">Foundations of Git</h3></div></div><div class="card reveal" data-d="120"><div class="body"><span class="meta">DataCamp · 2024</span><h3 style="font-size:17px">Introduction to NumPy</h3></div></div><div class="card reveal" data-d="0"><div class="body"><span class="meta">DeepLearning.AI · 2023</span><h3 style="font-size:17px">Supervised machine learning: regression and classification</h3></div></div><div class="card reveal" data-d="60"><div class="body"><span class="meta">DeepLearning.AI · 2023</span><h3 style="font-size:17px">Neural networks and deep learning</h3></div></div><div class="card reveal" data-d="120"><div class="body"><span class="meta">UC Irvine · 2023</span><h3 style="font-size:17px">Introduction to the Internet of Things and embedded systems</h3></div></div><div class="card reveal" data-d="0"><div class="body"><span class="meta">MathWorks · 2023</span><h3 style="font-size:17px">MATLAB Onramp</h3></div></div><div class="card reveal" data-d="60"><div class="body"><span class="meta">IBM · 2023</span><h3 style="font-size:17px">Introduction to artificial intelligence</h3></div></div><div class="card reveal" data-d="120"><div class="body"><span class="meta">Google · 2023</span><h3 style="font-size:17px">Crash course on Python</h3></div></div></div>
+</div></section>
+
+<section class="sec"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">Giving back</p><h2>Volunteering</h2></div>
+ <ul class="rows reveal" data-d="100"><li><span class="when">2023 – 2024</span><div><h3>E-Talk seminar series</h3><p>Introduced students to control systems, with the Faculty of Electrical Engineering's scientific association at IUST.</p></div></li>
+ <li><span class="when">2020 – 2023</span><div><h3>Maths and physics tutoring</h3><p>Free tutoring for underprivileged students in Behbahan, with a charitable organisation.</p></div></li></ul>
+</div></section>
+
+</main>
+<footer class="foot" id="contact"><div class="w">
+ <p class="sub">Contact</p>
+ <h2>Working on estimation, control or robotics? Let's talk.</h2>
+ <a class="mail" href="mailto:S.MehdiMoosaviun1@gmail.com">S.MehdiMoosaviun1@gmail.com</a>
+ <div class="btns dark" style="background:none"><a class="btn solid" href="https://www.linkedin.com/in/s-mehdi-moosaviun-5ab281223/">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en">Google Scholar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="assets/Mehdi-Moosaviun-CV.pdf">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+ <div class="cols">
+  <div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a></div>
+  <div><b>Featured work</b><a href="projects/aeb-adas.html">ADAS and AEB</a><a href="projects/pack-parser.html">Pack Parser</a><a href="projects/ble-robot.html">BLE positioning robot</a><a href="projects/tnbot.html">TNBot warehouse robot</a></div>
+  <div><b>Profiles</b><a href="https://www.linkedin.com/in/s-mehdi-moosaviun-5ab281223/">LinkedIn</a><a href="https://github.com/itsSMehdiM">GitHub (itsSMehdiM)</a><a href="https://github.com/Mhdi-M">GitHub (Mhdi-M)</a><a href="https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en">Google Scholar</a></div>
+  <div><b>Places</b><a href="https://sw-motion.cn/">SoftwareMotion Co.</a><a href="https://www.iust.ac.ir/en">IUST</a><a href="https://www.sciencedirect.com/search?qs=Bluetooth%20low%20energy%20for%20indoor%20positioning%3A%20Challenges%2C%20algorithms%20and%20datasets">Paper on ScienceDirect</a></div>
+ </div>
+ <small>© <span id="yr">2026</span> S. Mehdi Moosaviun</small>
+</div></footer>
+<dialog class="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. Mehdi Moosaviun · Control and robotics engineer</title>
+<meta name="claude:search" content="Multi-page personal portfolio website of a control and robotics engineer, with pages for research, projects, experience and robotics competitions. Dark plum and garnet hero sections with live robotics and control animations, light content sections with photo cards and galleries.">
+<meta name="description" content="Mehdi Moosaviun, control and robotics engineer: ADAS sensor fusion, Kalman filtering, indoor positioning research.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238e2443'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="index.html"><i>MM</i>Mehdi Moosaviun</a>
+ <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<section class="hero"><div class="w split">
+ <div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px"><img src="assets/img/mehdi.jpg" alt="Portrait of Mehdi Moosaviun" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.85)"><span style="font:600 15px/1.35 var(--h);color:#e9d4dc">Algorithm and embedded software engineer<br>at <a href="https://sw-motion.cn/" style="color:#fff">SoftwareMotion</a></span></div>
+  <h1>I turn noisy sensors into decisions machines can trust.</h1>
+  <p class="lead">I'm Mehdi Moosaviun, a control and robotics engineer. I build state estimation and sensor fusion for driver-assistance systems, and before that I built robots that map Bluetooth signals indoors.</p>
+  <div class="btns" style="margin-top:30px"><a class="btn solid" href="projects.html">See my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="assets/Mehdi-Moosaviun-CV.pdf">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+ </div>
+ <div class="stage"><canvas id="kf-live" role="img" aria-label="Live animation: noisy sensor readings and a Kalman filter estimate with its uncertainty band"></canvas>
+  <div class="cap"><span><b style="background:#8ec5ff"></b>Sensor readings</span><span><b style="background:#fff"></b>Kalman estimate</span><span><b style="background:rgba(255,134,163,.5)"></b>Uncertainty</span></div></div>
+</div></section>
+
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Selected work</p><h2>From test tracks to lab floors</h2></div><a class="btn" href="projects.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <div class="grid two">
+  <a class="card reveal" href="projects/aeb-adas.html" data-d="0"><div class="media"><video src="assets/video/aeb-test.mp4" poster="assets/img/aeb-test-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="body"><span class="meta">SoftwareMotion · 2025 to now</span><h3>ADAS and automatic emergency braking</h3><p>Kalman-filter sensor fusion and state estimation for driver assistance, validated in field tests with a soft target.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/pack-parser.html" data-d="80"><div class="media"><img src="assets/img/adas-test-screen.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">Tool · SoftwareMotion</span><h3>Pack Parser</h3><p>Reads ADAS camera recordings without the vendor software, syncs them with MDF4 vehicle data to within a fraction of a km/h, and measures AEB, FCW and LDW timing.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/ble-robot.html" data-d="0"><div class="media"><img src="assets/img/ble-robot-2.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">B.Sc. thesis · 2025</span><h3>BLE indoor positioning robot</h3><p>A LiDAR robot that drives through a building and records Bluetooth signal strength at every point it knows.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/tnbot.html" data-d="80"><div class="media"><img src="assets/img/tnbot-sim-gazebo.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">Internship · TonbSoftware · 2025</span><h3>TNBot warehouse robot</h3><p>Perception, navigation and control in ROS 2 for an industrial robot that moves cargo around a warehouse.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+ </div>
+</div></section>
+
+<section class="sec" id="papers"><div class="w">
+ <div class="head reveal"><div><p class="sub">Research</p><h2>Publications</h2></div><a class="btn" href="https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en">Google Scholar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+ <ul class="rows">
+  <li class="reveal"><span class="when">2025<br><span class="tag" style="margin-top:8px">IF 11.5</span></span><div><h3 style="font-size:22px">Bluetooth Low Energy for indoor positioning: challenges, algorithms and datasets</h3>
+   <div class="org" style="color:var(--mute)">M. Ghaemifar, <a href="https://sanazmotie.github.io/">S. Motie</a>, <b style="color:var(--ink)">S. M. Moosaviun</b>, Y. Nemati, S. Ebadollahi</div>
+   <p><i>Automation in Construction</i>, Elsevier. A survey of BLE-based indoor positioning systems: how the technology evolved, the core challenges BLE localisation faces, and the range of algorithms and datasets proposed to solve them.</p>
+   <div class="btns"><a class="btn" href="https://www.sciencedirect.com/search?qs=Bluetooth%20low%20energy%20for%20indoor%20positioning%3A%20Challenges%2C%20algorithms%20and%20datasets">Read on ScienceDirect <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></li>
+  <li class="reveal"><span class="when">In preparation</span><div><h3 style="font-size:22px">Ultra-wideband indoor positioning systems: methods and applications</h3>
+   <div class="org" style="color:var(--mute)">M. Ghaemifar, <b style="color:var(--ink)">S. M. Moosaviun</b>, <a href="https://sanazmotie.github.io/">S. Motie</a>, N. Shenavar, S. Ebadollahi</div>
+   <p>Under revision, to be submitted.</p></div></li>
+ </ul>
+</div></section>
+
+<section class="sec white"><div class="w split" style="align-items:start;grid-template-columns:minmax(0,3fr) minmax(0,2fr)">
+ <div class="reveal"><p class="sub">Teaching at IUST</p><h2 style="margin-bottom:28px">Nine courses, five semesters</h2>
+  <div style="overflow-x:auto"><table class="ct"><thead><tr><th>Course</th><th>Role</th><th>Semesters</th></tr></thead><tbody><tr><td>Linear Control Systems</td><td>TA</td><td>Spring 2024, Fall 2024 <span style="color:var(--garnet2);font-weight:700">Head TA</span>, Spring 2025 <span style="color:var(--garnet2);font-weight:700">Head TA</span></td></tr><tr><td>Electrical Circuits II</td><td>TA</td><td>Spring 2024 <span style="color:var(--garnet2);font-weight:700">Head TA</span>, Fall 2024 <span style="color:var(--garnet2);font-weight:700">Head TA</span>, Spring 2025 <span style="color:var(--garnet2);font-weight:700">Head TA</span></td></tr><tr><td>Linear Algebra</td><td>TA</td><td>Fall 2023 <span style="color:var(--garnet2);font-weight:700">Head TA</span>, Fall 2024</td></tr><tr><td>Linear Control Systems Lab</td><td>Lab assistant</td><td>Fall 2024, Spring 2025</td></tr><tr><td>Industrial Control Lab</td><td>Instructor</td><td>Fall 2024</td></tr><tr><td>Instrumentation</td><td>TA</td><td>Spring 2025</td></tr><tr><td>Industrial Networks</td><td>TA</td><td>Fall 2024</td></tr><tr><td>Signals and Systems</td><td>TA</td><td>Spring 2024</td></tr><tr><td>Logic Circuits</td><td>TA</td><td>Spring 2023</td></tr></tbody></table></div>
+  <p style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:12px"><span style="color:var(--garnet2);font-weight:700">Head TA</span> marks semesters where I coordinated the course's team of teaching assistants.</p></div>
+ <div class="reveal" data-d="100"><p class="sub">Workshops I taught</p>
+  <ul class="rows"><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>IoT course</h3><div class="org" style="color:var(--mute)">Under licence of IEEE, summer 2024</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>MATLAB and Simulink bootcamp</h3><div class="org" style="color:var(--mute)">Spring 2024</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Python and libraries bootcamp</h3><div class="org" style="color:var(--mute)">Winter 2023</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Using AI in control</h3><div class="org" style="color:var(--mute)">Webinar, fall 2023</div></div></li></ul>
+  <p class="sub" style="margin-top:36px">Outside the university</p>
+  <ul class="rows"><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Robotics teacher</h3><div class="org" style="color:var(--mute)">Novin Zehn Robotic Academy, Tehran, summer 2024</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Mathematics and physics teacher</h3><div class="org" style="color:var(--mute)">Khourshid Institute, Khuzestan, 2020 to 2022</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Volunteer tutor</h3><div class="org" style="color:var(--mute)">Maths and physics for underprivileged students, Behbahan, 2020 to 2023</div></div></li></ul></div>
+</div></section>
+<style>.ct{width:100%;border-collapse:collapse;font:500 15px/1.45 var(--h);background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.ct th{text-align:left;color:var(--mute);font-weight:600;padding:14px 16px;background:#f3eaee}.ct td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}.ct td:first-child{font-weight:700}@media(max-width:600px){.ct{font-size:14px}.ct th,.ct td{padding:12px 10px}}</style>
+<section class="sec" style="padding-bottom:0"><div class="w"><div class="head reveal" style="margin-bottom:0"><div><p class="sub">Robotics competitions</p><h2>On the other side of the robotics arena</h2><p class="lead">Since 2024 I've helped run robotics competitions: writing and checking rules, helping teams get their robots working, and refereeing the runs. Click any photo to enlarge it.</p></div></div></div></section>
+<section class="sec" id="e0"><div class="w">
+ <div class="head reveal"><div><p class="sub">Sep 2026 · Shiraz · Referee and technical committee</p><h2>Roobyan and FIRA robotic competition</h2><p class="lead">Refereeing runs and supporting teams at the 2026 Roobyan and FIRA competition, organised by the Iran FIRA Regional Chapter.</p></div></div>
+ <div class="gal"><button class="wide reveal" data-d="0"><img src="assets/img/roobyan-1.jpg" alt="Robots and certificates at the Roobyan competition, Shiraz" loading="lazy"></button><button class="tall reveal" data-d="60"><img src="assets/img/roobyan-2.jpg" alt="Team robots lined up for judging" loading="lazy"></button></div>
+</div></section><section class="sec white" id="e1"><div class="w">
+ <div class="head reveal"><div><p class="sub">Apr 2025 · Tehran · Technical committee and referee</p><h2>FIRA RoboWorld Cup 2025</h2><p class="lead">Member of the technical committee for the Mission Impossible League (and the Smart Home League): helping teams assemble their robots, giving technical support, and refereeing the races.</p></div></div>
+ <div class="gal"><button class="wide reveal" data-d="0"><img src="assets/img/fira-2025-group.jpg" alt="The FIRA RoboWorld Cup 2025 technical committee" loading="lazy"></button><button class=" reveal" data-d="60"><img src="assets/img/fira-mission-impossible.jpg" alt="Mission Impossible League at FIRA RoboWorld Cup" loading="lazy"></button><button class=" reveal" data-d="120"><img src="assets/img/fira-2025-hall.jpg" alt="FIRA 2025 team in the main hall" loading="lazy"></button><button class=" reveal" data-d="180"><img src="assets/img/fira-judging.jpg" alt="Reviewing a team’s work" loading="lazy"></button><button class=" reveal" data-d="240"><img src="assets/img/fira-referee.jpg" alt="Refereeing at FIRA 2025" loading="lazy"></button><button class=" reveal" data-d="300"><img src="assets/img/fira-team.jpg" alt="With the league’s committee" loading="lazy"></button></div>
+</div></section><section class="sec" id="e2"><div class="w">
+ <div class="head reveal"><div><p class="sub">2024 – 2025 · Tehran · Technical committee</p><h2>Z-Tech AI and Robotics competitions</h2><p class="lead">Technical committee for the 2024 and 2025 editions, held under licence of FIRA Canada.</p></div></div>
+ <div class="gal"><button class="full reveal" data-d="0"><img src="assets/img/ztech.jpg" alt="The Z-Tech competition committee" loading="lazy"></button></div>
+</div></section><section class="sec white" id="e3"><div class="w">
+ <div class="head reveal"><div><p class="sub">Fall 2024 · Tehran · Technical committee</p><h2>Tech-Olympics 2024</h2><p class="lead">Technical committee for the Technology Olympics robotics competitions.</p></div></div>
+ <div class="gal"><button class="wide reveal" data-d="0"><img src="assets/img/techolympics-group.jpg" alt="The Tech-Olympics 2024 team" loading="lazy"></button><button class=" reveal" data-d="60"><img src="assets/img/techolympics-3.jpg" alt="Scoring a run with a fellow judge" loading="lazy"></button><button class=" reveal" data-d="120"><img src="assets/img/techolympics-1.jpg" alt="At the judges’ table" loading="lazy"></button></div>
+</div></section>
+
+</main>
+<footer class="foot" id="contact"><div class="w">
+ <p class="sub">Contact</p>
+ <h2>Working on estimation, control or robotics? Let's talk.</h2>
+ <a class="mail" href="mailto:S.MehdiMoosaviun1@gmail.com">S.MehdiMoosaviun1@gmail.com</a>
+ <div class="btns dark" style="background:none"><a class="btn solid" href="https://www.linkedin.com/in/s-mehdi-moosaviun-5ab281223/">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en">Google Scholar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="assets/Mehdi-Moosaviun-CV.pdf">Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+ <div class="cols">
+  <div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a></div>
+  <div><b>Featured work</b><a href="projects/aeb-adas.html">ADAS and AEB</a><a href="projects/pack-parser.html">Pack Parser</a><a href="projects/ble-robot.html">BLE positioning robot</a><a href="projects/tnbot.html">TNBot warehouse robot</a></div>
+  <div><b>Profiles</b><a href="https://www.linkedin.com/in/s-mehdi-moosaviun-5ab281223/">LinkedIn</a><a href="https://github.com/itsSMehdiM">GitHub (itsSMehdiM)</a><a href="https://github.com/Mhdi-M">GitHub (Mhdi-M)</a><a href="https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en">Google Scholar</a></div>
+  <div><b>Places</b><a href="https://sw-motion.cn/">SoftwareMotion Co.</a><a href="https://www.iust.ac.ir/en">IUST</a><a href="https://www.sciencedirect.com/search?qs=Bluetooth%20low%20energy%20for%20indoor%20positioning%3A%20Challenges%2C%20algorithms%20and%20datasets">Paper on ScienceDirect</a></div>
+ </div>
+ <small>© <span id="yr">2026</span> S. Mehdi Moosaviun</small>
+</div></footer>
+<dialog class="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="js/main.js"></script>
+</body>
+</html>
