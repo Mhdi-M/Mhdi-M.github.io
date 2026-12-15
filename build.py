@@ -9,7 +9,7 @@ LINKS = {
   'github': 'https://github.com/itsSMehdiM',
   'github2': 'https://github.com/Mhdi-M',
   'scholar': 'https://scholar.google.com/citations?user=ntRjmLoAAAAJ&hl=en',
-  'paper': 'https://www.sciencedirect.com/search?qs=Bluetooth%20low%20energy%20for%20indoor%20positioning%3A%20Challenges%2C%20algorithms%20and%20datasets',
+  'paper': 'https://www.sciencedirect.com/science/article/abs/pii/S0926580525003565',
   'packparser': 'https://github.com/Mhdi-M/pack-parser',
   'swmotion': 'https://sw-motion.cn/',
   'tonb': '',   # add TonbSoftware's website here when known, e.g. 'https://...'
