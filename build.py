@@ -250,6 +250,25 @@ about = f'''
 <section class="sec white"><div class="w">
  <div class="head reveal"><div><p class="sub">Toolbox</p><h2>Skills</h2></div></div>
  <div class="grid">{''.join(f'<div class="card reveal" data-d="{i%3*70}"><div class="body"><h3>{E(a)}</h3><p>{E(b)}</p></div></div>' for i,(a,b) in enumerate(skills))}</div>
+ <div class="head reveal" style="margin-top:80px"><div><p class="sub">Coursework</p><h2>The technical courses that matter most</h2><p class="lead">Ten of the courses that shaped how I work, and what each one left me able to build.</p></div></div>
+ <div class="split" style="align-items:start">
+  <ul class="reveal" style="list-style:none;padding:0;margin:0">
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Linear Control Systems</b><br><span style="color:var(--mute)">Classical control: modelling, stability, root locus, Bode and Nyquist, PID design.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Modern Control</b><br><span style="color:var(--mute)">State space, pole placement, LQR and observers.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Digital Control Systems</b><br><span style="color:var(--mute)">Discrete-time models, the z-domain and implementing controllers on hardware, with lab.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Industrial Control</b><br><span style="color:var(--mute)">Process loops, PLC programming and loop tuning, with lab.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Microcontrollers and Microprocessors</b><br><span style="color:var(--mute)">AVR and ARM architecture, peripherals and embedded C.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Mechatronics</b><br><span style="color:var(--mute)">Sensors, actuators, motors and system integration.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Instrumentation and Measurement</b><br><span style="color:var(--mute)">Sensors, transducers and signal conditioning, with lab.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Signals and Systems</b><br><span style="color:var(--mute)">Fourier and Laplace, LTI systems, filtering and sampling.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Internet of Things</b><br><span style="color:var(--mute)">ESP32, wireless links and cloud dashboards.</span></li>
+    <li style="padding:13px 0;border-top:1px solid var(--line)"><b style="font:700 18px/1.3 var(--h);color:var(--ink)">Electronics II</b><br><span style="color:var(--mute)">Analogue design: amplifiers, op-amps and feedback, with lab.</span></li>
+  </ul>
+  <figure class="reveal" data-d="100" style="margin:0;align-self:center">
+   <img src="{{P}}assets/img/courses-path.svg" alt="Animated diagram of the coursework path: control theory, modelling and simulation, embedded systems, robotics and estimation, vision and machine learning" loading="lazy" style="width:100%;border-radius:20px;display:block">
+   <figcaption style="font:500 14px/1.4 var(--h);color:var(--mute);margin-top:10px">What the degree is built from.</figcaption>
+  </figure>
+ </div>
  <div class="head reveal" style="margin-top:80px"><div><p class="sub">Always learning</p><h2>Certificates and training</h2></div></div>
  <div class="grid certs">{''.join(certcard(i, x) for i, x in enumerate(certs))}</div>
 <style>.certs .card.cert{{border:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%;cursor:zoom-in}}.certs .card.cert .media{{background:#f5eef1;display:grid;place-items:center}}.certs .card.cert .media img{{padding:10px;object-fit:contain}}.certs .card.cert:hover{{transform:translateY(-6px);box-shadow:0 0 0 1px #dcc7cf,0 30px 50px -30px rgba(80,20,40,.45)}}</style>
