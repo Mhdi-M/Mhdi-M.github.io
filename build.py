@@ -78,9 +78,26 @@ def footer(p):
 def gal(items, P='{P}'):
     return '<div class="gal">' + ''.join(f'<button class="{c} reveal" data-d="{i*60}"><img src="{P}assets/img/{f}" alt="{E(a)}" loading="lazy"></button>' for i,(f,a,c) in enumerate(items)) + '</div>'
 
-def card(href, img, meta, title, text, more='Read the case study', cat='', video=None, d=0):
+def _svg_alt(img):
+    """Return the cover SVG's own aria-label so the card image gets a real alt text."""
+    if not img or not img.endswith('.svg'):
+        return None
+    try:
+        s = open(os.path.join('assets', 'img', img), encoding='utf-8').read()
+    except OSError:
+        return None
+    key = 'aria-label="'
+    i = s.find(key)
+    if i < 0:
+        return None
+    j = s.find('"', i + len(key))
+    return html.unescape(s[i + len(key):j]) if j > i else None
+
+def card(href, img, meta, title, text, more='Read the case study', cat='', video=None, d=0, alt=None):
+    if alt is None:
+        alt = title
     media = (f'<div class="media"><video src="{{P}}assets/video/{video}" poster="{{P}}assets/img/{img}" muted loop playsinline autoplay preload="metadata"></video></div>' if video
-             else f'<div class="media"><img src="{{P}}assets/img/{img}" alt="" loading="lazy"></div>' if img else '')
+             else f'<div class="media"><img src="{{P}}assets/img/{img}" alt="{E(alt)}" loading="lazy"></div>' if img else '')
     tag = 'a' if href else 'div'
     hr = f' href="{href}"' if href else ''
     mo = f'<span class="more">{more} {ARROW}</span>' if href else ''
@@ -288,7 +305,7 @@ def pcard(x, i):
         cov = f'<div class="media" style="display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#b0305a,{n})"><span style="font:800 15px/1.2 var(--h);color:rgba(255,255,255,.9);padding:0 20px;text-align:center">{E(cat.split()[0].capitalize())}</span></div>'
         c = card(href, None, meta, t, d, more, cat, d=i % 3 * 60)
         return c.replace('<div class="body">', cov + '<div class="body">', 1)
-    return card(href, img, meta, t, d, more, cat, video=vid, d=i % 3 * 60)
+    return card(href, img, meta, t, d, more, cat, video=vid, alt=_svg_alt(img) or t, d=i % 3 * 60)
 cats = [('all','All'),('robotics','Robotics'),('control','Control'),('embedded','Embedded'),('vision','Vision'),('software','Software')]
 projects = f'''
 <section class="hero"><div class="w split">
